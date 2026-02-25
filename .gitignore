@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Model weights
+runs/dids-rtdetr-l/weights/
+runs/dids-yolo11n/weights/
+
+# Output video files
+outputs/comparison_output.mp4
+
+# Dataset (too large for git — document separately)
+dataset/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+notebook/.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+pip-log.txt

@@ -1,0 +1,70 @@
+{
+  "yolo11n": {
+    "size_mb": 5.209253311157227,
+    "params_M": 2.59,
+    "speed": {
+      "mean_ms": 7.54,
+      "std_ms": 0.25,
+      "min_ms": 7.17,
+      "max_ms": 8.84,
+      "fps": 132.6
+    },
+    "vram": {
+      "peak_vram_mb": 198.3
+    },
+    "val": {
+      "mAP50": 0.9275,
+      "mAP50-95": 0.7595,
+      "precision": 0.9236,
+      "recall": 0.9001,
+      "per_class_AP50": {
+        "cigarette": 0.9509,
+        "closed_eyes": 0.8962,
+        "drink_or_food": 0.9245,
+        "hand_near_head": 0.9684,
+        "inattentive_gaze": 0.7938,
+        "open_mouth": 0.9875,
+        "phone": 0.9709
+      }
+    },
+    "real": {
+      "real_mean_ms": 7.1,
+      "real_fps": 140.8,
+      "frames_tested": 300
+    }
+  },
+  "rtdetr_l": {
+    "size_mb": 63.1826753616333,
+    "params_M": 32.82,
+    "speed": {
+      "mean_ms": 27.86,
+      "std_ms": 0.82,
+      "min_ms": 26.7,
+      "max_ms": 30.8,
+      "fps": 35.9
+    },
+    "vram": {
+      "peak_vram_mb": 255.4
+    },
+    "val": {
+      "mAP50": 0.933,
+      "mAP50-95": 0.7792,
+      "precision": 0.9218,
+      "recall": 0.9137,
+      "per_class_AP50": {
+        "cigarette": 0.959,
+        "closed_eyes": 0.8471,
+        "drink_or_food": 0.9552,
+        "hand_near_head": 0.9705,
+        "inattentive_gaze": 0.8347,
+        "open_mouth": 0.9892,
+        "phone": 0.9756
+      }
+    },
+    "real": {
+      "real_mean_ms": 28.89,
+      "real_fps": 34.6,
+      "frames_tested": 300
+    }
+  }
+}
