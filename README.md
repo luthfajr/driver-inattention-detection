@@ -8,7 +8,7 @@ A real-time driver monitoring system built with **RT-DETR** (Real-Time Detection
 
 - [Overview](#overview)
 - [Dataset](#dataset)
-- [Model Scope & Limitations](#model-scope-and-limitations)
+- [Model Scope and Limitations](#model-scope-and-limitations)
 - [Detected Behaviors](#detected-behaviors)
 - [System Architecture](#system-architecture)
 - [Project Structure](#project-structure)
@@ -59,7 +59,7 @@ dataset = version.download("yolov11")
 
 ---
 
-## Model Scope & Limitations
+## Model Scope and Limitations
 
 The current model was trained exclusively on **front-facing driver view** images — where the camera is positioned in front of the driver facing toward them (e.g. mounted on the dashboard or rearview mirror area).
 
