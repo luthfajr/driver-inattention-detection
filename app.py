@@ -439,3 +439,4 @@ with tab_webcam:
 # ---------------------------------------------------------------------------
 
 st.divider()
+st.caption("The current model was trained exclusively on front-facing driver view images. It may not perform well on side or rear views, or in non-driving contexts. For best results, use clear front-facing footage with good lighting. Always validate model performance on your specific use case and data! 🚗⚠️")
