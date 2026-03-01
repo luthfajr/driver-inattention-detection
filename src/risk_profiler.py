@@ -74,7 +74,7 @@ class RiskProfiler:
             # Start new class
             self._danger_start = now
             self._current_danger_class = state.active_class
-            self._transition_count += 1
+            
             self._events.append(SessionEvent(
                 timestamp=now - self._session_start,
                 event_type="DANGER_START",
