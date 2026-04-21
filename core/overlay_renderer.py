@@ -5,7 +5,7 @@ Draws HUD elements on frames: state banner, safe driving %, risk indicator.
 
 import cv2
 import numpy as np
-from src.state_machine import DriverState, RiskLevel
+from core.state_machine import DriverState, RiskLevel
 
 
 RISK_LABELS = {

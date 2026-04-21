@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 import threading
-from src.state_machine import CLASS_CONFIG
+from core.state_machine import CLASS_CONFIG
 
 
 CLASSES = [

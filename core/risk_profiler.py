@@ -8,7 +8,7 @@ import csv
 import io
 from dataclasses import dataclass
 from typing import Optional
-from src.state_machine import DriverState, CLASS_CONFIG
+from core.state_machine import DriverState, CLASS_CONFIG
 
 
 @dataclass

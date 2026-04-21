@@ -1,0 +1,17 @@
+# Direct dependencies only.
+# To recompile requirements.txt, run:
+#   uv pip compile requirements.in -o requirements.txt
+ultralytics
+streamlit
+opencv-python
+numpy
+pygame
+scipy
+matplotlib
+torch
+torchvision
+torchaudio
+sounddevice
+fastapi
+uvicorn[standard]
+python-multipart

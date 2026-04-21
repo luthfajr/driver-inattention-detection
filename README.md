@@ -14,6 +14,7 @@ A real-time driver monitoring system built with **RT-DETR** (Real-Time Detection
 - [Project Structure](#project-structure)
 - [Installation](#installation)
 - [Usage](#usage)
+- [WebSocket Server (Production)](#websocket-server-production)
 - [Training](#training)
 - [Model Comparison](#model-comparison)
 
@@ -119,7 +120,7 @@ driver-inattention-detection/
 │
 ├── app.py                        ← Streamlit entry point
 │
-├── src/
+├── core/
 │   ├── __init__.py
 │   ├── state_machine.py          ← Sliding window + state machine
 │   ├── detection_engine.py       ← RT-DETR inference wrapper
@@ -141,7 +142,7 @@ driver-inattention-detection/
 │   ├── hand_near_head.mp3
 │   └── open_mouth.mp3
 │
-├── scripts/
+├── utils/
 │   ├── model_comparison.py       ← Benchmark YOLO11n vs RT-DETR
 │   ├── visualize_distribution.py ← Dataset class distribution plots
 │   └── visualize_bbox.py         ← Bbox size & center heatmap plots
@@ -232,6 +233,30 @@ You can generate your customized **voice alerts** using [ElevenLabs](https://ele
 
 ---
 
+## ⚡ WebSocket Server (Production)
+
+A production-grade alternative to the Streamlit app, built with **FastAPI + WebSocket** for lower-latency real-time streaming — closer to how real fleet monitoring systems are architected.
+
+```bash
+# Run the WebSocket server
+.venv\Scripts\python.exe -m uvicorn server:app --host 0.0.0.0 --port 8000
+```
+
+Then open `http://localhost:8000` in your browser.
+
+**How it differs from the Streamlit app:**
+
+| | Streamlit App | WebSocket Server |
+|---|---|---|
+| Protocol | HTTP polling | WebSocket (persistent connection) |
+| Latency | Higher | Lower |
+| UI | Full-featured | Minimal (webcam only) |
+| Purpose | Demo / portfolio | Production architecture |
+
+> 💡 The Streamlit app and WebSocket server are completely independent. Run one or the other depending on your use case — both use the same `core/` inference pipeline underneath.
+
+---
+
 ## Training
 
 ```python
@@ -286,7 +311,7 @@ names: [cigarette, closed_eyes, drink_or_food, hand_near_head, inattentive_gaze,
 Benchmark RT-DETR vs YOLO11n on speed, accuracy, and VRAM:
 
 ```bash
-python scripts/model_comparison.py
+python utils/model_comparison.py
 ```
 
 Generates:

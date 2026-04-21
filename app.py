@@ -18,11 +18,11 @@ import time
 import queue
 from pathlib import Path
 
-from src.detection_engine import DetectionEngine
-from src.state_machine import DriverStateMachine, CLASS_CONFIG
-from src.overlay_renderer import render_frame
-from src.alert_engine import AlertEngine
-from src.risk_profiler import RiskProfiler
+from core.detection_engine import DetectionEngine
+from core.state_machine import DriverStateMachine, CLASS_CONFIG
+from core.overlay_renderer import render_frame
+from core.alert_engine import AlertEngine
+from core.risk_profiler import RiskProfiler
 
 
 # ---------------------------------------------------------------------------
@@ -439,4 +439,4 @@ with tab_webcam:
 # ---------------------------------------------------------------------------
 
 st.divider()
-st.caption("The current model was trained exclusively on front-facing driver view images. It may not perform well on side or rear views, or in non-driving contexts. For best results, use clear front-facing footage with good lighting. Always validate model performance on your specific use case and data! 🚗⚠️")
+st.caption("⚠️ The current model was trained exclusively on front-facing driver view images. It may not perform well on side or rear views, or in non-driving contexts. For best results, use clear front-facing footage with good lighting. Always validate model performance on your specific use case and data!")

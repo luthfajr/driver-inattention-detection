@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Inattention Detection</title>
+    <style>
+        body { background: #0e1117; color: white; font-family: monospace; 
+               display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        canvas { border: 2px solid #333; border-radius: 8px; }
+        #stats { margin-top: 16px; display: flex; gap: 20px; }
+        .card { background: #1c1f26; padding: 12px 20px; border-radius: 8px; text-align: center; }
+        .card .label { font-size: 11px; color: #888; text-transform: uppercase; }
+        .card .value { font-size: 20px; font-weight: bold; margin-top: 4px; }
+        #controls { margin: 16px 0; display: flex; gap: 16px; align-items: center; }
+        button { padding: 8px 24px; border-radius: 6px; border: none; 
+                 font-weight: bold; cursor: pointer; }
+        #startBtn { background: #00c853; color: black; }
+        #stopBtn  { background: #f44336; color: white; }
+    </style>
+</head>
+<body>
+    <h2>🚗 Driver Inattention Detection</h2>
+
+    <div id="controls">
+        <button id="startBtn" onclick="startStream()">▶ Start</button>
+        <button id="stopBtn"  onclick="stopStream()">⏹ Stop</button>
+        <label>Conf: <input type="range" id="conf" min="10" max="95" value="50"> 
+               <span id="confVal">0.50</span></label>
+        <label>IoU: <input type="range" id="iou"  min="10" max="95" value="45"> 
+               <span id="iouVal">0.45</span></label>
+    </div>
+
+    <canvas id="canvas" width="640" height="480"></canvas>
+
+    <div id="stats">
+        <div class="card">
+            <div class="label">State</div>
+            <div class="value" id="stateVal">—</div>
+        </div>
+        <div class="card">
+            <div class="label">Risk</div>
+            <div class="value" id="riskVal">—</div>
+        </div>
+        <div class="card">
+            <div class="label">Safe Driving %</div>
+            <div class="value" id="safeVal">—</div>
+        </div>
+        <div class="card">
+            <div class="label">Detection Ratio</div>
+            <div class="value" id="detVal">—</div>
+        </div>
+    </div>
+
+<script>
+    let ws = null;
+    const canvas = document.getElementById("canvas");
+    const ctx    = canvas.getContext("2d");
+
+    document.getElementById("conf").oninput = e => {
+        document.getElementById("confVal").textContent = (e.target.value / 100).toFixed(2);
+    };
+    document.getElementById("iou").oninput = e => {
+        document.getElementById("iouVal").textContent = (e.target.value / 100).toFixed(2);
+    };
+
+    function startStream() {
+        ws = new WebSocket("ws://localhost:8000/ws/webcam");
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+
+            // Draw frame
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0);
+            img.src = "data:image/jpeg;base64," + data.frame;
+
+            // Update stats
+            document.getElementById("stateVal").textContent = data.state;
+            document.getElementById("riskVal").textContent  = data.risk;
+            document.getElementById("safeVal").textContent  = data.safe_pct + "%";
+            document.getElementById("detVal").textContent   = data.det_ratio + "%";
+
+            // Send config back
+            ws.send(JSON.stringify({
+                conf: document.getElementById("conf").value / 100,
+                iou:  document.getElementById("iou").value  / 100,
+            }));
+        };
+
+        ws.onclose = () => console.log("WebSocket closed");
+    }
+
+    function stopStream() {
+        if (ws) ws.close();
+    }
+</script>
+</body>
+</html>
