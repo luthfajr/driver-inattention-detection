@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026-04-30]
+### Presentation File Update
+
+- Updated the presentation file
+
 ## [2026-04-20]
 ### Refactor, WebSocket Implementation & Documentation Update
 
